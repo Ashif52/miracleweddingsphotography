@@ -548,24 +548,13 @@ class MiracleApp {
     startAutoplay();
   }
 
-  // --- 5. CINEMATIC VIDEO SHOWREEL (PLAYBACK & YOUTUBE INTEGRATION) ---
+  // --- 5. CINEMATIC VIDEO SHOWREEL (DIRECT YOUTUBE CONNECTION) ---
   initVideoShowreel() {
-    const playBtn = document.getElementById('film-play-btn') || document.querySelector('.film-play-btn');
-    const overlay = document.getElementById('film-poster-overlay') || document.querySelector('.film-poster-overlay');
-    const video = document.getElementById('featured-film-video');
-
-    if (playBtn && video) {
-      playBtn.addEventListener('click', () => {
-        if (overlay) overlay.classList.add('hidden');
-        video.setAttribute('controls', 'true');
-        video.play().catch(err => {
-          console.warn('Video playback notice:', err);
-        });
-      });
-
-      video.addEventListener('ended', () => {
-        if (overlay) overlay.classList.remove('hidden');
-        video.removeAttribute('controls');
+    const wrap = document.getElementById('film-video-wrap');
+    if (wrap && wrap.tagName.toLowerCase() !== 'a') {
+      wrap.addEventListener('click', () => {
+        const url = wrap.getAttribute('data-video-url') || 'https://www.youtube.com/watch?v=9gNr45fqbZY';
+        window.open(url, '_blank');
       });
     }
   }

@@ -2293,7 +2293,8 @@ section[id],
   100% { transform: scale(1.35); opacity: 0; }
 }
 
-.film-play-btn:hover {
+.film-play-btn:hover,
+.film-video-wrap:hover .film-play-btn {
   background: var(--gradient-brand);
   color: #FFFFFF;
   border-color: transparent;
