@@ -4,13 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | Miracle Weddings Photography Chennai</title>
-  <meta name="description" content="Explore the authentic wedding photography archive by Miracle Weddings Photography. Featuring South Indian traditional weddings, candid moments, bridal portraits, and cathedral ceremonies.">
-  
-  <meta property="og:title" content="Wedding Portfolio — Miracle Weddings Photography">
-  <meta property="og:description" content="Authentic South Indian wedding photography archive, candid moments, and bridal portraits.">
-  <meta property="og:image" content="assets/images/dsc09924_3_copy.jpg">
-  
-  <!-- Favicon (Client Provided Logo) -->
+  <meta name="description" content="Explore the luxury wedding photography portfolio by Miracle Weddings Photography. Featuring authentic South Indian weddings, candid moments, bridal portraits, and cathedral ceremonies across 10 curated collections.">
+  <meta property="og:title" content="Portfolio | Miracle Weddings Photography">
+  <meta property="og:description" content="Explore Miracle Weddings editorial photography archives across Hindu, Brahmin, Christian, and Muslim weddings, engagements, pre-wedding, portraits, maternity, and baby showers.">
   <link rel="icon" type="image/jpeg" href="assets/logos/logo.jpg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,18 +14,204 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Warm Off-White Surfaces Matching About Page (#FAF8F6) */
+    body.page-portfolio {
+      background-color: var(--color-ivory); /* #FAF8F6 */
+      color: var(--color-charcoal); /* #1A1622 */
+    }
+
+    .portfolio-hero-section {
+      padding-top: clamp(3.5rem, 6vw, 5.2rem);
+      padding-bottom: clamp(2.8rem, 4.5vw, 4rem);
+      background-color: var(--color-ivory);
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid rgba(196, 101, 168, 0.12);
+    }
+
+    .portfolio-hero-section h1 {
+      color: var(--color-charcoal);
+    }
+
+    .portfolio-hero-section .lead-text {
+      max-width: 800px;
+      margin: 1.5rem auto 0;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--color-text-muted);
+    }
+
+    .portfolio-section-header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .portfolio-section-header .overline {
+      color: var(--color-logo-coral);
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .portfolio-section-header h2 {
+      color: var(--color-charcoal);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .portfolio-section-header p {
+      color: var(--color-text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+  </style>
 </head>
-<body>
+<body class="page-portfolio">
   <!-- Hairline Scroll Progress Bar -->
   <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- SITE HEADER -->
+  <!-- SITE HEADER (Master navbar identical to About and Home) -->
   <header class="site-header scrolled" id="site-header">
     <div class="container nav-inner">
       <nav class="nav-links-left" aria-label="Primary Navigation Left">
         <a href="index.html" class="nav-item">Home</a>
         <a href="about.html" class="nav-item">About</a>
-        <a href="portfolio.html" class="nav-item active">Portfolio</a>
+        <div class="nav-item-dropdown" id="nav-portfolio-dropdown">
+        <a href="portfolio.html" class="nav-item nav-item-has-dropdown active" id="nav-portfolio-trigger" aria-haspopup="true" aria-expanded="false">
+          <span>Portfolio</span>
+          <svg class="dropdown-caret" width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M1 1.25L4.5 4.75L8 1.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="portfolio-mega-menu" id="portfolio-mega-menu" role="region" aria-label="Portfolio Categories Menu">
+          <div class="mega-menu-inner">
+            <div class="mega-menu-header">
+              <div class="mega-menu-title-wrap">
+                <span class="mega-menu-eyebrow">Curated Portfolios</span>
+                <span class="mega-menu-heading">Explore by Celebration</span>
+              </div>
+              <a href="portfolio.html" class="mega-menu-view-all">
+                <span>View Full Portfolio</span>
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M9 1L13 5M13 5L9 9M13 5H1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="mega-menu-grid">
+              <a href="portfolio/hindu-wedding/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/hindu-wedding/hindu-wedding-0177-thumb.webp" alt="Hindu Wedding Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Hindu Wedding</span>
+                  <span class="mega-menu-card-count">184 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/brahmin-wedding/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/brahmin-wedding/brahmin-wedding-0026-thumb.webp" alt="Brahmin Wedding Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Brahmin Wedding</span>
+                  <span class="mega-menu-card-count">198 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/christian-wedding/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/christian-wedding/christian-wedding-0152-thumb.webp" alt="Christian Wedding Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Christian Wedding</span>
+                  <span class="mega-menu-card-count">190 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/muslim-wedding/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/muslim-wedding/muslim-wedding-0013-thumb.webp" alt="Muslim Wedding Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Muslim Wedding</span>
+                  <span class="mega-menu-card-count">33 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/reception/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/reception/reception-0026-thumb.webp" alt="Reception Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Reception</span>
+                  <span class="mega-menu-card-count">62 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/pre-wedding/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/pre-wedding/pre-wedding-0447-thumb.webp" alt="Pre Wedding Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Pre Wedding</span>
+                  <span class="mega-menu-card-count">504 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/engagement/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/engagement/engagement-0087-thumb.webp" alt="Engagement Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Engagement</span>
+                  <span class="mega-menu-card-count">144 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/portraits/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/portraits/portraits-0089-thumb.webp" alt="Portraits Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Portraits</span>
+                  <span class="mega-menu-card-count">106 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/outdoor-maternity/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/outdoor-maternity/outdoor-maternity-0039-thumb.webp" alt="Outdoor Maternity Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Outdoor Maternity</span>
+                  <span class="mega-menu-card-count">39 Photographs</span>
+                </div>
+              </a>
+              <a href="portfolio/baby-shower/index.html" class="mega-menu-card">
+                <div class="mega-menu-card-media">
+                  <img src="assets/media/baby-shower/baby-shower-0059-thumb.webp" alt="Baby Shower Photography" loading="eager" width="220" height="120">
+                  <div class="mega-menu-card-scrim"></div>
+                </div>
+                <div class="mega-menu-card-content">
+                  <span class="mega-menu-card-title">Baby Shower</span>
+                  <span class="mega-menu-card-count">103 Photographs</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="mega-menu-footer">
+              <span class="mega-menu-footer-tag">Cinematic Wedding Stories &amp; Fine Art Portraits</span>
+              <span class="mega-menu-footer-dot">•</span>
+              <span class="mega-menu-footer-loc">Chennai &amp; Worldwide Destinations</span>
+            </div>
+          </div>
+        </div>
+      </div>
       </nav>
 
       <a href="index.html" class="nav-logo-center" aria-label="Miracle Weddings Home">
@@ -68,7 +250,28 @@
       <nav class="mobile-nav-links">
         <a href="index.html" class="mobile-nav-link"><span>Home</span> <span>01</span></a>
         <a href="about.html" class="mobile-nav-link"><span>About</span> <span>02</span></a>
-        <a href="portfolio.html" class="mobile-nav-link active"><span>Portfolio</span> <span>03</span></a>
+        <div class="mobile-portfolio-group">
+          <div class="mobile-portfolio-header">
+            <a href="portfolio.html" class="mobile-nav-link active"><span>Portfolio</span> <span>03</span></a>
+            <button class="mobile-portfolio-sub-toggle" id="mobile-portfolio-sub-toggle" aria-expanded="false" aria-label="Toggle portfolio categories">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="mobile-portfolio-sub-links" id="mobile-portfolio-sub-links">
+            <a href="portfolio/hindu-wedding/index.html" class="mobile-subnav-item">Hindu Wedding <span class="mobile-subnav-count">196</span></a>
+            <a href="portfolio/brahmin-wedding/index.html" class="mobile-subnav-item">Brahmin Wedding <span class="mobile-subnav-count">198</span></a>
+            <a href="portfolio/christian-wedding/index.html" class="mobile-subnav-item">Christian Wedding <span class="mobile-subnav-count">190</span></a>
+            <a href="portfolio/muslim-wedding/index.html" class="mobile-subnav-item">Muslim Wedding <span class="mobile-subnav-count">153</span></a>
+            <a href="portfolio/reception/index.html" class="mobile-subnav-item">Reception <span class="mobile-subnav-count">192</span></a>
+            <a href="portfolio/pre-wedding/index.html" class="mobile-subnav-item">Pre Wedding <span class="mobile-subnav-count">178</span></a>
+            <a href="portfolio/engagement/index.html" class="mobile-subnav-item">Engagement <span class="mobile-subnav-count">144</span></a>
+            <a href="portfolio/portraits/index.html" class="mobile-subnav-item">Portraits <span class="mobile-subnav-count">106</span></a>
+            <a href="portfolio/outdoor-maternity/index.html" class="mobile-subnav-item">Outdoor Maternity <span class="mobile-subnav-count">119</span></a>
+            <a href="portfolio/baby-shower/index.html" class="mobile-subnav-item">Baby Shower <span class="mobile-subnav-count">103</span></a>
+          </div>
+        </div>
         <a href="wedding-films.html" class="mobile-nav-link"><span>Wedding Films</span> <span>04</span></a>
         <a href="contact.html" class="mobile-nav-link"><span>Contact / Book</span> <span>05</span></a>
       </nav>
@@ -84,7 +287,7 @@
       <div class="mobile-nav-contact-item">
         <strong>Email:</strong> <a href="mailto:miracleweddings95@gmail.com">miracleweddings95@gmail.com</a>
       </div>
-      <a href="https://wa.me/919025052520?text=Hello%20Miracle%20Weddings,%20I%20would%20like%20to%20inquire%20about%20wedding%20photography." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-drawer">
+      <a href="https://wa.me/919025052520?text=Hello%20Miracle%20Weddings,%20I%20would%20like%20to%20inquire%20about%20wedding%20photography%20and%20films." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-drawer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M17.472 14.382c-.301-.15-1.782-.879-2.058-.98-.276-.1-.477-.15-.678.15-.2.3-.777.98-.953 1.18-.175.2-.351.225-.652.075-.3-.15-1.266-.467-2.411-1.488-.891-.796-1.493-1.778-1.668-2.079-.176-.3-.019-.462.131-.611.136-.134.301-.351.452-.526.15-.176.2-.301.301-.502.101-.201.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.232-.244-.588-.492-.508-.677-.518-.175-.01-.376-.01-.577-.01-.201 0-.527.075-.803.376-.276.3-1.053 1.029-1.053 2.509 0 1.48 1.079 2.909 1.23 3.11 0 .001.001.001.001.001.15.201 2.124 3.243 5.145 4.548.719.311 1.28.497 1.718.636.722.23 1.378.197 1.897.12.578-.087 1.782-.728 2.033-1.43.251-.703.251-1.305.176-1.43-.075-.126-.276-.201-.577-.351z"/>
         </svg>
@@ -94,181 +297,319 @@
     </div>
   </aside>
 
-  <!-- SUBPAGE HERO -->
-  <section class="subpage-hero">
-    <div class="subpage-hero-overlay"></div>
-    <div class="container reveal-fade-up">
-      <span class="overline">Visual Archive</span>
-      <h1 class="text-h1">The Portfolio <span class="serif-italic gold-accent">Archive.</span></h1>
-      <p class="lead-text">
-        Every photograph is an authentic memory captured in natural light, preserving the genuine souls of couples across South India.
-      </p>
-    </div>
-  </section>
+  <main>
+    <!-- FULL COVER IMAGE HERO SECTION (PORTFOLIO HERO ARCHIVE) -->
+    <section class="portfolio-cover-hero" id="portfolio-cover" aria-label="Miracle Weddings Portfolio Visual Archive">
+      <div class="portfolio-cover-media">
+        <img src="assets/media/hindu-wedding/hindu-wedding-0177-full.webp" alt="Authentic South Indian Wedding Moments by Miracle Weddings Photography" class="portfolio-cover-img" style="object-position: center 35%;" loading="eager" fetchpriority="high" width="2000" height="1333">
+        <div class="portfolio-cover-scrim"></div>
+      </div>
+      <a href="#portfolio-editorial" class="portfolio-cover-scroll" aria-label="Explore Visual Collections">
+        <span>Explore Collections</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+    </section>
 
-  <!-- MAIN GALLERY SECTION -->
-  <section class="section" id="portfolio-archive">
-    <div class="container">
-      <!-- Category Filter Pills -->
-      <div class="gallery-filter-wrap reveal-fade-up">
-        <div class="gallery-filter-bar" role="tablist" aria-label="Portfolio Categories">
-          <button class="filter-btn active" data-filter="weddings" role="tab" aria-selected="true">Weddings</button>
-          <button class="filter-btn" data-filter="bridal" role="tab" aria-selected="false">Bridal Portraits</button>
-          <button class="filter-btn" data-filter="candid" role="tab" aria-selected="false">Candid Moments</button>
-          <button class="filter-btn" data-filter="prewedding" role="tab" aria-selected="false">Pre-Wedding</button>
-          <button class="filter-btn" data-filter="receptions" role="tab" aria-selected="false">Receptions</button>
+    <!-- SUBPAGE EDITORIAL HERO -->
+    <section class="portfolio-hero-section" id="portfolio-editorial">
+      <div class="container reveal-fade-up">
+        <span class="overline" style="color: var(--color-logo-coral);">Visual Archive • Miracle Weddings Photography</span>
+        <h1 class="text-h1">Curated Photographic Collections. <br><span class="serif-italic gold-accent">Where Moments Become Heirlooms.</span></h1>
+        <p class="lead-text">
+          Explore our extensive visual archives of authentic South Indian weddings, sacred rituals, candid laughter, and heirloom bridal portraiture across Tamil Nadu and beyond. Every collection is preserved in full high resolution.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 10 APPROVED CATEGORY COLLECTIONS -->
+    <section class="portfolio-collections-section" id="collections">
+      <div class="container">
+        <div class="portfolio-section-header reveal-fade-up">
+          <span class="overline">The Collections</span>
+          <h2>Explore By Celebration</h2>
+          <p>Select any collection below to enter its dedicated high-resolution visual gallery.</p>
+        </div>
+
+        <div class="portfolio-collections-grid" id="collections-grid">
+          <!-- 01. Portraits (106 Photos) -->
+          <a href="portfolio/portraits/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/portraits/portraits-0089-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/portraits/portraits-0089-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/portraits/portraits-0089-full.webp" alt="Portraits photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 01</span>
+              <h3 class="portfolio-collection-card-title">Portraits</h3>
+              <p class="portfolio-collection-card-desc">Intimate Studies in Light &amp; Presence</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">106 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02. Baby Shower (103 Photos) -->
+          <a href="portfolio/baby-shower/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/baby-shower/baby-shower-0059-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/baby-shower/baby-shower-0059-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/baby-shower/baby-shower-0059-full.webp" alt="Baby Shower photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 02</span>
+              <h3 class="portfolio-collection-card-title">Baby Shower</h3>
+              <p class="portfolio-collection-card-desc">Quiet Anticipation &amp; Gentle Joy</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">103 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03. Brahmin Wedding (198 Photos) -->
+          <a href="portfolio/brahmin-wedding/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/brahmin-wedding/brahmin-wedding-0026-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/brahmin-wedding/brahmin-wedding-0026-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/brahmin-wedding/brahmin-wedding-0026-full.webp" alt="Brahmin Wedding photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 03</span>
+              <h3 class="portfolio-collection-card-title">Brahmin Wedding</h3>
+              <p class="portfolio-collection-card-desc">Sacred Vows &amp; Timeless Rituals</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">198 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04. Christian Wedding (190 Photos) -->
+          <a href="portfolio/christian-wedding/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/christian-wedding/christian-wedding-0152-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/christian-wedding/christian-wedding-0152-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/christian-wedding/christian-wedding-0152-full.webp" alt="Christian Wedding photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 04</span>
+              <h3 class="portfolio-collection-card-title">Christian Wedding</h3>
+              <p class="portfolio-collection-card-desc">Grace, Reverence &amp; Eternal Promise</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">190 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 05. Engagement (144 Photos) -->
+          <a href="portfolio/engagement/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/engagement/engagement-0087-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/engagement/engagement-0087-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/engagement/engagement-0087-full.webp" alt="Engagement photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 05</span>
+              <h3 class="portfolio-collection-card-title">Engagement</h3>
+              <p class="portfolio-collection-card-desc">The Beginning of Forever</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">144 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 06. Hindu Wedding (196 Photos) -->
+          <a href="portfolio/hindu-wedding/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/hindu-wedding/hindu-wedding-0177-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/hindu-wedding/hindu-wedding-0177-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/hindu-wedding/hindu-wedding-0177-full.webp" alt="Hindu Wedding photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 06</span>
+              <h3 class="portfolio-collection-card-title">Hindu Wedding</h3>
+              <p class="portfolio-collection-card-desc">Grand Celebrations &amp; Vedic Heritage</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">184 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 07. Muslim Wedding (153 Photos) -->
+          <a href="portfolio/muslim-wedding/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/muslim-wedding/muslim-wedding-0013-full.webp'); background-size: cover; background-position: center 40%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/muslim-wedding/muslim-wedding-0013-full.webp'); background-size: cover; background-position: center 40%;">
+              <img src="assets/media/muslim-wedding/muslim-wedding-0013-full.webp" alt="Muslim Wedding photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 40%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 07</span>
+              <h3 class="portfolio-collection-card-title">Muslim Wedding</h3>
+              <p class="portfolio-collection-card-desc">Poise, Grandeur &amp; Nikah Blessings</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">33 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 08. Pre Wedding (178 Photos) -->
+          <a href="portfolio/pre-wedding/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/pre-wedding/pre-wedding-0447-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/pre-wedding/pre-wedding-0447-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/pre-wedding/pre-wedding-0447-full.webp" alt="Pre Wedding photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 08</span>
+              <h3 class="portfolio-collection-card-title">Pre Wedding</h3>
+              <p class="portfolio-collection-card-desc">Romance Unscripted &amp; Free</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">504 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 09. Outdoor Maternity (119 Photos) -->
+          <a href="portfolio/outdoor-maternity/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/outdoor-maternity/outdoor-maternity-0039-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/outdoor-maternity/outdoor-maternity-0039-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/outdoor-maternity/outdoor-maternity-0039-full.webp" alt="Outdoor Maternity photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 09</span>
+              <h3 class="portfolio-collection-card-title">Outdoor Maternity</h3>
+              <p class="portfolio-collection-card-desc">Golden Light &amp; New Life</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">39 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 10. Reception (192 Photos) -->
+          <a href="portfolio/reception/index.html" class="portfolio-collection-card" style="background-image: url('assets/media/reception/reception-0026-full.webp'); background-size: cover; background-position: center 35%;">
+            <div class="portfolio-collection-card-bg" style="background-image: url('assets/media/reception/reception-0026-full.webp'); background-size: cover; background-position: center 35%;">
+              <img src="assets/media/reception/reception-0026-full.webp" alt="Reception photography by Miracle Weddings" class="portfolio-collection-card-img" style="object-position: center 35%;" loading="eager" width="600" height="450">
+            </div>
+            <div class="portfolio-collection-card-overlay">
+              <span class="portfolio-collection-card-tag">COLLECTION 10</span>
+              <h3 class="portfolio-collection-card-title">Reception</h3>
+              <p class="portfolio-collection-card-desc">Evening Splendor &amp; Radiant Joy</p>
+              <div class="portfolio-collection-card-footer">
+                <span class="portfolio-collection-card-count">62 Photographs</span>
+                <span class="portfolio-collection-card-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
+    </section>
 
-      <!-- Masonry Grid -->
-      <div class="masonry-grid" id="masonry-grid" aria-live="polite">
-        <!-- Injected dynamically by js/gallery.js -->
+    <!-- SECTION 2: EDITORIAL PHILOSOPHY STRIP (Matched to About page invite card) -->
+    <section class="about-invite-section">
+      <div class="container">
+        <div class="about-invite-card reveal-fade-up">
+          <span class="overline" style="color: var(--color-champagne-gold);">Miracle Weddings Craft</span>
+          <h2>Every Sacred Moment Deserves An Heirloom.</h2>
+          <p class="lead-text">
+            From the quiet morning dawn of the muhurtham rituals to the spontaneous laughter of the evening reception, our team captures the authentic essence of your family’s legacy.
+          </p>
+          <div class="about-invite-tagline-box">
+            <span class="about-invite-tagline">&ldquo;Where moments become miracles.&rdquo;</span>
+          </div>
+          <div class="about-invite-actions">
+            <a href="contact.html" class="btn btn-primary">Inquire For Your Wedding</a>
+            <a href="wedding-films.html" class="btn btn-outline-white">Watch Wedding Films</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- LIGHTBOX COMPONENT -->
-  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Detail Lightbox">
+  <!-- ACCESSIBLE FULL-SCREEN LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photograph Lightbox">
     <div class="lightbox-header">
-      <div class="lightbox-counter" id="lightbox-counter">1 / 15</div>
+      <div class="lightbox-counter" id="lightbox-counter">1 / 100</div>
       <div class="lightbox-controls">
         <button class="lightbox-btn" id="lightbox-close-btn" aria-label="Close Lightbox">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
     </div>
-
     <div class="lightbox-body">
-      <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" aria-label="Previous image">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" aria-label="Previous photograph">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-
       <div class="lightbox-img-wrapper">
         <img src="" alt="" class="lightbox-img" id="lightbox-img">
       </div>
-
-      <button class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" aria-label="Next image">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" aria-label="Next photograph">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
     </div>
-
     <div class="lightbox-footer">
-      <h3 class="lightbox-caption-title" id="lightbox-caption-title"></h3>
-      <p class="lightbox-caption-desc" id="lightbox-caption-desc"></p>
+      <h3 class="lightbox-caption-title" id="lightbox-caption-title">Miracle Weddings</h3>
+      <p class="lightbox-caption-desc" id="lightbox-caption-desc">Luxury Wedding Photography &amp; Films • Chennai</p>
     </div>
   </div>
 
-  <!-- WEDDING STORIES SPOTLIGHT SECTION -->
-  <section class="section section-dark" id="stories-archive">
-    <div class="container">
-      <div class="section-header reveal-fade-up">
-        <span class="overline">Anthologies</span>
-        <h2 class="text-h2">Featured Real Wedding <span class="serif-italic gold-accent">Stories.</span></h2>
-        <div class="section-divider"></div>
-        <p class="lead-text">
-          Deep dives into authentic multi-day celebrations documented with complete photographic and cinematic coverage.
-        </p>
-      </div>
-
-      <div class="stories-grid">
-        <article class="story-card reveal-fade-up">
-          <div class="story-image-wrap">
-            <img src="assets/images/dsc09924_3_copy.jpg" alt="Swathi &amp; Bharath Wedding" class="story-image" loading="lazy">
-            <div class="story-gradient-overlay"></div>
-          </div>
-          <div class="story-content">
-            <div class="story-tags">
-              <span class="story-tag">Muhurtham &bull; Chennai</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">4K Film + Stills</span>
-            </div>
-            <h3 class="story-title">Swathi &amp; Bharath</h3>
-            <p class="story-snippet">Sacred Kanchipuram silks and unscripted tears during the Thaali Dharanam.</p>
-            <a href="contact.html" class="story-cta">Reserve Similar Coverage &rarr;</a>
-          </div>
-        </article>
-
-        <article class="story-card reveal-fade-up reveal-delay-1">
-          <div class="story-image-wrap">
-            <img src="assets/images/19.jpg" alt="Klinton &amp; Dorathy Cathedral Wedding" class="story-image" loading="lazy">
-            <div class="story-gradient-overlay"></div>
-          </div>
-          <div class="story-content">
-            <div class="story-tags">
-              <span class="story-tag">Cathedral Union &bull; Chennai</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">Full Feature</span>
-            </div>
-            <h3 class="story-title">Klinton &amp; Dorathy</h3>
-            <p class="story-snippet">Sweeping cathedral lace, European architectural grandeur, and coastal breezes.</p>
-            <a href="contact.html" class="story-cta">Reserve Similar Coverage &rarr;</a>
-          </div>
-        </article>
-
-        <article class="story-card reveal-fade-up reveal-delay-2">
-          <div class="story-image-wrap">
-            <img src="assets/images/dsc01751_copy.jpg" alt="Ananya &amp; Siddharth Night Reception" class="story-image" loading="lazy">
-            <div class="story-gradient-overlay"></div>
-          </div>
-          <div class="story-content">
-            <div class="story-tags">
-              <span class="story-tag">Night Reception &bull; Mahabalipuram</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">Twilight Shoot</span>
-            </div>
-            <h3 class="story-title">Ananya &amp; Siddharth</h3>
-            <p class="story-snippet">Intimate romance illuminated under an open night sky and glowing lantern pathway.</p>
-            <a href="contact.html" class="story-cta">Reserve Similar Coverage &rarr;</a>
-          </div>
-        </article>
-
-        <article class="story-card reveal-fade-up reveal-delay-3">
-          <div class="story-image-wrap">
-            <img src="assets/images/dsc02736_copy.jpg" alt="Priya &amp; Ashwin Garland Exchange" class="story-image" loading="lazy">
-            <div class="story-gradient-overlay"></div>
-          </div>
-          <div class="story-content">
-            <div class="story-tags">
-              <span class="story-tag">Candid Ritual &bull; Coimbatore</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">High Spirits</span>
-            </div>
-            <h3 class="story-title">Priya &amp; Ashwin</h3>
-            <p class="story-snippet">High spirits and joyful rivalry during the Maalai Maatral garland exchange.</p>
-            <a href="contact.html" class="story-cta">Reserve Similar Coverage &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA STRIP -->
-  <section class="section" style="background-color: var(--color-ivory); text-align: center;">
-    <div class="container container-narrow reveal-fade-up">
-      <span class="overline">Begin Your Heirloom</span>
-      <h2 class="text-h2" style="margin-bottom: 1rem;">Ready to Tell Your Story?</h2>
-      <p class="lead-text" style="margin-bottom: 2rem;">
-        Dates for the upcoming wedding season are limited. Reach out today to receive our comprehensive investment catalog and check date availability.
-      </p>
-      <a href="contact.html" class="btn btn-primary">Check Calendar Availability</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
+  <!-- SITE FOOTER (Identical to master layout across all pages) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <img src="assets/logos/logo.jpg" alt="Miracle Weddings Logo" style="height: 56px; width: 56px; border-radius: 10px; object-fit: cover; margin-bottom: 1.25rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
           <p>
-            Luxury wedding photography &amp; cinematic films dedicated to capturing authentic emotions, sacred South Indian rituals, and timeless heirloom moments.
+            Luxury wedding photography &amp; cinematic films dedicated to capturing authentic emotions, sacred South Indian rituals, and timeless heirloom moments. Where moments become miracles.
           </p>
         </div>
 
@@ -276,7 +617,7 @@
           <h4 class="footer-col-title">Navigation</h4>
           <ul class="footer-links-list">
             <li><a href="index.html" class="footer-link">Home</a></li>
-            <li><a href="about.html" class="footer-link">About the Studio</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
             <li><a href="portfolio.html" class="footer-link">Wedding Portfolio</a></li>
             <li><a href="wedding-films.html" class="footer-link">Cinematic Films</a></li>
             <li><a href="contact.html" class="footer-link">Inquire &amp; Book</a></li>
@@ -312,12 +653,13 @@
       </div>
 
       <div class="footer-bottom-bar">
-        <div>&copy; 2026 Miracle Weddings Photography. All Rights Reserved.</div>
+        <div>&copy; 2026 Miracle Weddings Photography &amp; Films. All Rights Reserved.</div>
         <div>Crafted with pure HTML5, CSS3 &amp; Vanilla JavaScript.</div>
       </div>
     </div>
   </footer>
 
+  <!-- BACK TO TOP BUTTON -->
   <button class="back-to-top-btn" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <polyline points="18 15 12 9 6 15"></polyline>
@@ -325,7 +667,7 @@
   </button>
 
   <!-- FLOATING LUXURY WHATSAPP CTA -->
-  <a href="https://wa.me/919025052520?text=Hello%20Miracle%20Weddings,%20I%20would%20like%20to%20inquire%20about%20wedding%20photography." 
+  <a href="https://wa.me/919025052520?text=Hello%20Miracle%20Weddings,%20I%20would%20like%20to%20inquire%20about%20wedding%20photography%20and%20films." 
      class="floating-whatsapp-btn" 
      target="_blank" 
      rel="noopener noreferrer" 
@@ -339,7 +681,8 @@
     <span class="whatsapp-label">Chat on WhatsApp</span>
   </a>
 
-  <script src="js/gallery.js"></script>
+  <!-- SCRIPTS -->
+  <script src="js/manifest.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

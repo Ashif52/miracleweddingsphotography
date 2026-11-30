@@ -1,0 +1,18 @@
+# Raw uncompressed photo dumps (43+ GB source archives)
+assets/images/
+source-images/
+
+# Unreferenced loose test media
+e3b7993d-5fbc-467d-9924-75850bfb6cea.jpeg
+
+# System & OS artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Scratch & test diagnostics
+test_*.html
+test_*.png
+test_*.jpg
+scratch/

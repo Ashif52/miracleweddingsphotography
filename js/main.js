@@ -13,6 +13,7 @@ class MiracleApp {
   constructor() {
     this.initHeroSlideshow();
     this.initHeaderScroll();
+    this.initPortfolioMegaMenu();
     this.initMobileNav();
     this.initScrollReveal();
     this.initTestimonialCarousel();
@@ -219,6 +220,115 @@ class MiracleApp {
     updateHeader();
   }
 
+  // --- 1.5. PORTFOLIO MEGA MENU INTERACTION ---
+  initPortfolioMegaMenu() {
+    const dropdown = document.getElementById('nav-portfolio-dropdown');
+    const trigger = document.getElementById('nav-portfolio-trigger');
+    const menu = document.getElementById('portfolio-mega-menu');
+
+    if (!dropdown || !trigger || !menu) return;
+
+    let closeTimer = null;
+    const CLOSE_DELAY = 180; // 180ms debounce prevents accidental dismissals
+
+    const openMenu = () => {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      dropdown.classList.add('is-open');
+      menu.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeMenu = (immediate = false) => {
+      if (immediate) {
+        if (closeTimer) clearTimeout(closeTimer);
+        dropdown.classList.remove('is-open');
+        menu.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        dropdown.classList.remove('is-open');
+        menu.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }, CLOSE_DELAY);
+    };
+
+    // Smooth hover handling with debounce
+    dropdown.addEventListener('mouseenter', openMenu);
+    dropdown.addEventListener('mouseleave', () => closeMenu(false));
+    menu.addEventListener('mouseenter', openMenu);
+    menu.addEventListener('mouseleave', () => closeMenu(false));
+
+    // Keyboard accessibility
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+        if (e.key === 'ArrowDown') e.preventDefault();
+        openMenu();
+        const firstCard = menu.querySelector('.mega-menu-card');
+        if (firstCard && e.key === 'ArrowDown') {
+          firstCard.focus();
+        }
+      } else if (e.key === 'Escape') {
+        closeMenu(true);
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMenu(true);
+        trigger.focus();
+      }
+    });
+
+    // Touch devices: tap to open menu
+    trigger.addEventListener('click', (e) => {
+      if (window.matchMedia('(hover: none)').matches || window.innerWidth <= 1024) {
+        if (!dropdown.classList.contains('is-open')) {
+          e.preventDefault();
+          openMenu();
+        }
+      }
+    });
+
+    // Dismiss on click outside
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        closeMenu(true);
+      }
+    });
+
+    // Auto-open if requested via URL param (e.g. testing / deep-link)
+    if (new URLSearchParams(window.location.search).has('openMegaMenu')) {
+      openMenu();
+    }
+
+    // Mobile drawer accordion for portfolio categories
+    const mobileSubToggle = document.getElementById('mobile-portfolio-sub-toggle');
+    const mobileSubLinks = document.getElementById('mobile-portfolio-sub-links');
+    if (mobileSubToggle && mobileSubLinks) {
+      mobileSubToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = mobileSubToggle.classList.contains('open');
+        if (isOpen) {
+          mobileSubToggle.classList.remove('open');
+          mobileSubToggle.setAttribute('aria-expanded', 'false');
+          mobileSubLinks.classList.remove('open');
+          mobileSubLinks.style.maxHeight = null;
+        } else {
+          mobileSubToggle.classList.add('open');
+          mobileSubToggle.setAttribute('aria-expanded', 'true');
+          mobileSubLinks.classList.add('open');
+          mobileSubLinks.style.maxHeight = (mobileSubLinks.scrollHeight + 30) + 'px';
+        }
+      });
+    }
+  }
+
   // --- 2. MOBILE NAVIGATION DRAWER ---
   initMobileNav() {
     const toggleBtn = document.querySelector('.mobile-nav-toggle');
@@ -266,6 +376,15 @@ class MiracleApp {
         closeDrawer();
       }
     });
+
+    // Auto-open mobile drawer if requested via URL param (testing / preview)
+    if (new URLSearchParams(window.location.search).has('openMobileDrawer')) {
+      openDrawer();
+      const mobileSubToggle = document.getElementById('mobile-portfolio-sub-toggle');
+      if (mobileSubToggle) {
+        setTimeout(() => mobileSubToggle.click(), 100);
+      }
+    }
   }
 
   // --- 3. SCROLL REVEAL ANIMATIONS (IntersectionObserver) ---
@@ -302,6 +421,7 @@ class MiracleApp {
     const slides = document.querySelectorAll('.testimonial-slide');
     const prevBtn = document.querySelector('.carousel-prev');
     const nextBtn = document.querySelector('.carousel-next');
+    const trackContainer = document.querySelector('.testimonials-track-container');
     const indicatorsContainer = document.querySelector('.carousel-indicators');
 
     if (!track || slides.length === 0) return;
@@ -323,12 +443,23 @@ class MiracleApp {
 
     const dots = document.querySelectorAll('.carousel-dot');
 
+    const syncContainerHeight = () => {
+      if (trackContainer && slides[currentIndex]) {
+        trackContainer.style.height = slides[currentIndex].offsetHeight + 'px';
+      }
+    };
+
     const updateSlide = () => {
       track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      syncContainerHeight();
       dots.forEach((dot, idx) => {
         dot.classList.toggle('active', idx === currentIndex);
       });
     };
+
+    // Initialize height on load and resize
+    window.addEventListener('resize', syncContainerHeight);
+    setTimeout(syncContainerHeight, 80);
 
     const nextSlide = () => {
       currentIndex = (currentIndex + 1) % slides.length;
@@ -362,7 +493,7 @@ class MiracleApp {
 
     // Autoplay
     const startAutoplay = () => {
-      autoplayTimer = setInterval(nextSlide, 6500);
+      autoplayTimer = setInterval(nextSlide, 9000);
     };
 
     const stopAutoplay = () => {
@@ -397,39 +528,71 @@ class MiracleApp {
       startAutoplay();
     }, { passive: true });
 
+    // Expand/Collapse Toggle for Detailed Reviews (Keeps Google Reviews Neat & Short)
+    const expandToggle = document.getElementById('testimonial-expand-toggle');
+    const compactBody = document.getElementById('testimonial-body-2');
+    if (expandToggle && compactBody) {
+      expandToggle.addEventListener('click', () => {
+        const isExpanded = compactBody.classList.toggle('expanded');
+        expandToggle.classList.toggle('active', isExpanded);
+        expandToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        const textSpan = expandToggle.querySelector('.expand-btn-text');
+        if (textSpan) {
+          textSpan.textContent = isExpanded ? 'Show Compact View' : 'Read Full Review & Team Note';
+        }
+        setTimeout(syncContainerHeight, 50);
+        setTimeout(syncContainerHeight, 460);
+      });
+    }
+
     startAutoplay();
   }
 
-  // --- 5. CINEMATIC VIDEO SHOWREEL ---
+  // --- 5. CINEMATIC VIDEO SHOWREEL (PLAYBACK & YOUTUBE INTEGRATION) ---
   initVideoShowreel() {
-    const playBtn = document.querySelector('.film-play-btn');
-    const overlay = document.querySelector('.film-poster-overlay');
+    const playBtn = document.getElementById('film-play-btn') || document.querySelector('.film-play-btn');
+    const overlay = document.getElementById('film-poster-overlay') || document.querySelector('.film-poster-overlay');
     const video = document.getElementById('featured-film-video');
 
-    if (!playBtn || !video) return;
-
-    playBtn.addEventListener('click', () => {
-      if (overlay) overlay.classList.add('hidden');
-      video.setAttribute('controls', 'true');
-      video.play().catch(err => {
-        console.log('Video autoplay prevented or source loading:', err);
+    if (playBtn && video) {
+      playBtn.addEventListener('click', () => {
+        if (overlay) overlay.classList.add('hidden');
+        video.setAttribute('controls', 'true');
+        video.play().catch(err => {
+          console.warn('Video playback notice:', err);
+        });
       });
-    });
 
-    // If user pauses and finishes
-    video.addEventListener('ended', () => {
-      if (overlay) overlay.classList.remove('hidden');
-      video.removeAttribute('controls');
-    });
+      video.addEventListener('ended', () => {
+        if (overlay) overlay.classList.remove('hidden');
+        video.removeAttribute('controls');
+      });
+    }
   }
 
   // --- 6. ACCORDIONS (FAQ) ---
   initAccordions() {
+    const items = document.querySelectorAll('.accordion-item');
+    items.forEach(item => {
+      const content = item.querySelector('.accordion-content');
+      const trigger = item.querySelector('.accordion-trigger');
+      if (item.classList.contains('active')) {
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        if (content) content.style.maxHeight = content.scrollHeight + 'px';
+      } else {
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     const triggers = document.querySelectorAll('.accordion-trigger');
     triggers.forEach(trigger => {
-      trigger.addEventListener('click', () => {
+      trigger.addEventListener('click', (e) => {
+        // Prevent default if button inside form
+        e.preventDefault();
         const item = trigger.closest('.accordion-item');
+        if (!item) return;
         const content = item.querySelector('.accordion-content');
+        if (!content) return;
         const isActive = item.classList.contains('active');
 
         // Close all other items in same accordion
@@ -438,6 +601,8 @@ class MiracleApp {
           parentAccordion.querySelectorAll('.accordion-item').forEach(other => {
             if (other !== item) {
               other.classList.remove('active');
+              const otherTrigger = other.querySelector('.accordion-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
               const otherContent = other.querySelector('.accordion-content');
               if (otherContent) otherContent.style.maxHeight = null;
             }
@@ -446,9 +611,11 @@ class MiracleApp {
 
         if (isActive) {
           item.classList.remove('active');
+          trigger.setAttribute('aria-expanded', 'false');
           content.style.maxHeight = null;
         } else {
           item.classList.add('active');
+          trigger.setAttribute('aria-expanded', 'true');
           content.style.maxHeight = content.scrollHeight + 'px';
         }
       });
