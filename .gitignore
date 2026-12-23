@@ -16,3 +16,6 @@ test_*.html
 test_*.png
 test_*.jpg
 scratch/
+
+# Local-only portfolio collection manager (never deploy)
+testing/

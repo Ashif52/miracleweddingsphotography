@@ -746,10 +746,10 @@ section[id],
   transform: translateX(3px);
 }
 
-/* 5-column by 2-row Grid */
+/* 3-column by 3-row Grid (9 categories) */
 .mega-menu-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
 }
 
@@ -761,9 +761,9 @@ section[id],
   justify-content: flex-end;
   border-radius: 12px;
   overflow: hidden;
-  height: 118px;
+  height: 136px;
   text-decoration: none;
-  border: 1px solid rgba(196, 101, 168, 0.22);
+  border: 1px solid rgba(196, 101, 168, 0.24);
   background-color: #1F1A28;
   box-shadow: 0 4px 12px rgba(24, 18, 32, 0.08);
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
@@ -778,6 +778,7 @@ section[id],
   width: 100%;
   height: 100%;
   overflow: hidden;
+  z-index: 0;
 }
 
 .mega-menu-card-media img {
@@ -785,20 +786,27 @@ section[id],
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 1;
   transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mega-menu-card-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 12, 22, 0.06) 0%, rgba(16, 12, 22, 0.35) 45%, rgba(16, 12, 22, 0.90) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 9, 18, 0.03) 0%,
+    rgba(12, 9, 18, 0.16) 40%,
+    rgba(12, 9, 18, 0.68) 70%,
+    rgba(10, 7, 15, 0.94) 100%
+  );
   transition: opacity 0.3s ease;
 }
 
 .mega-menu-card-content {
   position: relative;
   z-index: 2;
-  padding: 0.7rem 0.8rem;
+  padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -806,11 +814,12 @@ section[id],
 
 .mega-menu-card-title {
   font-family: var(--font-serif);
-  font-size: 1.02rem;
-  font-weight: 500;
+  font-size: 1.08rem;
+  font-weight: 600;
   color: #FFFFFF;
-  line-height: 1.15;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
   transition: color 0.25s ease;
 }
 
@@ -849,7 +858,7 @@ section[id],
 }
 
 .mega-menu-card.is-current .mega-menu-card-title {
-  color: var(--color-champagne-gold);
+  color: #FFE4DC;
 }
 
 /* Footer of Mega Menu */
@@ -958,20 +967,20 @@ section[id],
 /* Responsive Breakpoints for Mega Menu */
 @media (max-width: 1140px) {
   .mega-menu-grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.6rem;
   }
   .mega-menu-card {
-    height: 108px;
+    height: 120px;
   }
   .mega-menu-card-title {
-    font-size: 0.94rem;
+    font-size: 0.98rem;
   }
 }
 
 @media (max-width: 991px) {
   .mega-menu-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -5803,7 +5812,7 @@ body.page-portfolio {
 .portfolio-collection-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(14, 11, 18, 0.04) 0%, rgba(14, 11, 18, 0.38) 42%, rgba(12, 9, 16, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(14, 11, 18, 0.03) 0%, rgba(14, 11, 18, 0.24) 40%, rgba(12, 9, 16, 0.76) 72%, rgba(10, 8, 14, 0.95) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -5813,7 +5822,7 @@ body.page-portfolio {
 }
 
 .portfolio-collection-card:hover .portfolio-collection-card-overlay {
-  background: linear-gradient(180deg, rgba(14, 11, 18, 0.02) 0%, rgba(14, 11, 18, 0.28) 38%, rgba(12, 9, 16, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(14, 11, 18, 0.02) 0%, rgba(14, 11, 18, 0.18) 38%, rgba(12, 9, 16, 0.72) 70%, rgba(10, 8, 14, 0.96) 100%);
 }
 
 .portfolio-collection-card-tag {
@@ -5822,7 +5831,8 @@ body.page-portfolio {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-champagne-gold);
+  color: #FFB6A6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
   margin-bottom: 0.25rem;
   display: block;
 }
@@ -5834,6 +5844,7 @@ body.page-portfolio {
   color: #FFFFFF;
   letter-spacing: -0.01em;
   line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
   margin: 0 0 0.3rem 0;
   transition: color 0.25s ease;
 }
@@ -5846,14 +5857,15 @@ body.page-portfolio {
   font-family: var(--font-sans);
   font-size: 0.76rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.88);
   margin: 0 0 0.8rem 0;
 }
 
 .portfolio-collection-card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-top: 0.65rem;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -5884,13 +5896,6 @@ body.page-portfolio {
   transform: translateX(3px);
   background: var(--gradient-brand);
   color: #FFFFFF;
-}
-
-/* On desktop, center the 10th card in column 2 of row 4 for balanced symmetry */
-@media (min-width: 993px) {
-  .portfolio-collection-card:nth-child(10) {
-    grid-column: 2;
-  }
 }
 
 /* Tablet (2 equal-width columns) */

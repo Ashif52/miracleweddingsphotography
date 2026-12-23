@@ -22,56 +22,138 @@
     const isCategoryPage = Boolean(categoryAttr && categoryAttr !== 'all');
 
     if (isCategoryPage) {
-      initCategoryPage(categoryAttr, M);
+      loadProductionOrder('../../js/collection-order.json').then(orderMap => {
+        initCategoryPage(categoryAttr, M, orderMap);
+      });
     }
+  }
+
+  // Load centralized static JSON config on HTTP/GitHub Pages; fall back to
+  // window.COLLECTION_ORDER (js/collection-order.js) on file:/// or network error.
+  function loadProductionOrder(jsonUrl) {
+    const fallbackOrder = (window.COLLECTION_ORDER && window.COLLECTION_ORDER.order)
+      ? window.COLLECTION_ORDER.order
+      : null;
+
+    if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
+      return Promise.resolve(fallbackOrder);
+    }
+
+    return window.fetch(jsonUrl, { cache: 'no-cache' })
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => {
+        if (data && data.order && typeof data.order === 'object') {
+          return data.order;
+        }
+        return fallbackOrder;
+      })
+      .catch(() => fallbackOrder);
+  }
+
+  function applyCollectionOrder(photoSets, categoryKey, orderMap) {
+    if (!orderMap || !Array.isArray(orderMap[categoryKey]) || !orderMap[categoryKey].length) {
+      return photoSets;
+    }
+    const desired = orderMap[categoryKey];
+    const byKey = new Map();
+    photoSets.forEach(s => byKey.set(s.key, s));
+
+    const ordered = [];
+    const seen = new Set();
+    desired.forEach(key => {
+      const normalized = String(key);
+      if (byKey.has(normalized) && !seen.has(normalized)) {
+        ordered.push(byKey.get(normalized));
+        seen.add(normalized);
+      }
+    });
+    // Always append any omitted or newly added collections so zero photos are lost
+    photoSets.forEach(s => {
+      if (!seen.has(s.key)) {
+        ordered.push(s);
+        seen.add(s.key);
+      }
+    });
+    return ordered;
   }
 
   // -------------------------------------------------------------
   // 1. DEDICATED CATEGORY PAGE ENGINE (SEQUENTIAL PHOTO SETS)
   // -------------------------------------------------------------
-  function initCategoryPage(slug, M) {
+  function initCategoryPage(slug, M, orderMap) {
     const wrapper = document.getElementById('category-gallery-grid');
     if (!wrapper) return;
 
-    const photos = (M.photos && M.photos[slug]) ? M.photos[slug] : [];
-    if (!photos.length) {
+    const slugs = String(slug).split(',').map(s => s.trim()).filter(Boolean);
+    const categoryKey = slugs.join(',');
+    let rawSets = [];
+
+    slugs.forEach(sSlug => {
+      const sPhotosList = (M.photos && M.photos[sSlug]) ? M.photos[sSlug] : [];
+      if (!sPhotosList.length) return;
+
+      // Group photos into sequential sets based on M.sets or p.setIndex
+      const setsMeta = (M.sets && M.sets[sSlug]) ? M.sets[sSlug] : null;
+      if (setsMeta && setsMeta.length) {
+        setsMeta.forEach(s => {
+          const sIdx = Number(s.setIndex);
+          const sPhotos = sPhotosList.filter(p => Number(p.setIndex) === sIdx);
+          if (sPhotos.length) {
+            rawSets.push({
+              key: `${sSlug}:${sIdx}`,
+              originSlug: sSlug,
+              originSetIndex: sIdx,
+              photos: sPhotos
+            });
+          }
+        });
+      } else {
+        // Fallback grouping by setIndex if setsMeta is absent
+        const setMap = new Map();
+        sPhotosList.forEach(p => {
+          const sIdx = Number(p.setIndex || 1);
+          if (!setMap.has(sIdx)) setMap.set(sIdx, []);
+          setMap.get(sIdx).push(p);
+        });
+        setMap.forEach((sPhotos, sIdx) => {
+          rawSets.push({
+            key: `${sSlug}:${sIdx}`,
+            originSlug: sSlug,
+            originSetIndex: sIdx,
+            photos: sPhotos
+          });
+        });
+      }
+    });
+
+    if (!rawSets.length) {
       wrapper.innerHTML = '<p class="lead-text" style="color: var(--color-text-muted); text-align:center; padding: 3rem 0;">No photographs found in this collection.</p>';
       return;
     }
 
+    // Apply centralized collection-level display order while keeping each set's internal photo order intact
+    const orderedSets = applyCollectionOrder(rawSets, categoryKey, orderMap);
+
+    // Rebuild flattened photos list STRICTLY AFTER sorting sets so lightbox Next/Prev matches display order
+    let photos = [];
+    const photoSets = orderedSets.map((setObj, idx) => {
+      const startGlobalIdx = photos.length;
+      setObj.photos.forEach(p => photos.push(p));
+      return {
+        setIndex: idx + 1,
+        key: setObj.key,
+        originSlug: setObj.originSlug,
+        originSetIndex: setObj.originSetIndex,
+        startGlobalIdx: startGlobalIdx,
+        photos: setObj.photos
+      };
+    });
+
     const prefix = '../../';
     const lightbox = new MiracleLightbox(photos, prefix);
-
-    // Group photos into sequential sets based on M.sets or p.setIndex
-    const setsMeta = (M.sets && M.sets[slug]) ? M.sets[slug] : null;
-    let photoSets = [];
-
-    if (setsMeta && setsMeta.length) {
-      setsMeta.forEach(s => {
-        const sPhotos = photos.filter(p => p.setIndex === s.setIndex);
-        if (sPhotos.length) {
-          photoSets.push({
-            setIndex: s.setIndex,
-            photos: sPhotos
-          });
-        }
-      });
-    } else {
-      // Fallback grouping by setIndex if setsMeta is absent
-      const setMap = new Map();
-      photos.forEach(p => {
-        const sIdx = p.setIndex || 1;
-        if (!setMap.has(sIdx)) setMap.set(sIdx, []);
-        setMap.get(sIdx).push(p);
-      });
-      setMap.forEach((sPhotos, sIdx) => {
-        photoSets.push({ setIndex: sIdx, photos: sPhotos });
-      });
-    }
-
-    if (!photoSets.length) {
-      photoSets = [{ setIndex: 1, photos: photos }];
-    }
 
     // Set-based rendering:
     // Categories with <= 8 sets (like portraits, baby-shower, etc.) render completely.
@@ -102,15 +184,16 @@
         const setContainer = document.createElement('div');
         setContainer.className = 'photo-set-container';
         setContainer.setAttribute('data-set-index', setObj.setIndex);
+        setContainer.setAttribute('data-origin-set', setObj.key);
 
         // Continuous column-based grid for this set (zero blank row spaces)
         const setGrid = document.createElement('div');
         setGrid.className = 'photo-set-grid';
 
         // Render every photo in this set sequentially
-        setObj.photos.forEach(item => {
-          // Find global index in photos array for seamless lightbox navigation
-          const globalIdx = photos.findIndex(p => p.id === item.id);
+        setObj.photos.forEach((item, idxInSet) => {
+          // Exact global index in the reordered photos array for seamless lightbox navigation
+          const globalIdx = setObj.startGlobalIdx + idxInSet;
 
           const card = document.createElement('div');
           card.className = 'category-gallery-item reveal-fade-up';
@@ -329,7 +412,19 @@
       }
 
       if (this.captionTitle) {
-        this.captionTitle.textContent = item.categoryName || (item.category ? item.category.toUpperCase().replace('-', ' ') : 'Miracle Weddings');
+        const labelMap = {
+          'pre-wedding': 'Pre & Post Wedding',
+          'hindu-wedding': 'Hindu Wedding',
+          'brahmin-wedding': 'Brahmin Wedding',
+          'christian-wedding': 'Christian Wedding',
+          'engagement': 'Engagement',
+          'muslim-wedding': 'Muslim Wedding',
+          'portraits': 'Portraits',
+          'reception': 'Reception',
+          'baby-shower': 'Baby Shower',
+          'outdoor-maternity': 'Outdoor Maternity'
+        };
+        this.captionTitle.textContent = item.categoryName || labelMap[item.category] || (item.category ? item.category.toUpperCase().replace(/-/g, ' ') : 'Miracle Weddings');
       }
 
       if (this.captionDesc) {
