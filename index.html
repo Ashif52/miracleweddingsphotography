@@ -17,7 +17,7 @@
   <meta property="og:image" content="assets/media/hindu-wedding/hindu-wedding-0177-full.webp">
   
   <!-- Favicon (Client Provided Logo) -->
-  <link rel="icon" type="image/jpeg" href="assets/logos/logo.jpg">
+  <link rel="icon" type="image/png" href="assets/logos/miracle-weddings-favicon.png">
   
   <!-- Google Fonts: Cormorant Garamond & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,7 +156,7 @@
 
       <!-- Center Logo Emblem (Client Provided Logo) -->
       <a href="index.html" class="nav-logo-center" aria-label="Miracle Weddings Photography Home">
-        <img src="assets/logos/logo.jpg" alt="Miracle Weddings" class="nav-logo-img" id="nav-logo">
+        <img src="assets/logos/miracle-weddings-logo.svg" alt="Miracle Weddings" class="nav-logo-img" id="nav-logo">
       </a>
 
       <!-- Right Desktop Nav -->
@@ -181,7 +181,7 @@
     <div class="mobile-nav-top">
       <div class="mobile-drawer-header">
         <div class="mobile-brand-emblem">
-          <img src="assets/logos/logo.jpg" alt="Miracle Weddings">
+          <img src="assets/logos/miracle-weddings-logo.svg" alt="Miracle Weddings">
         </div>
         <button class="mobile-nav-close" id="mobile-drawer-close" aria-label="Close navigation">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -242,26 +242,25 @@
   <!-- HERO SECTION WITH LUXURY CINEMATIC SLIDESHOW -->
   <section class="hero" id="hero">
     <div class="hero-slideshow" id="hero-slideshow" aria-label="Miracle Weddings Featured Portfolio Slideshow">
-      <!-- Slide 1: Sacred Gold Heritage -->
-      <div class="hero-slide active" data-index="0" data-tag="Sacred Heritage" data-title="Kanchipuram Gold &amp; Holy Rituals">
-        <img src="assets/media/hindu-wedding/hindu-wedding-0177-full.webp" alt="South Indian bride and groom in gold Kanchipuram silk" class="hero-slide-img" fetchpriority="high">
+      <!-- Fallback Couple Photography Slides (visible immediately, also used when video fails or reduced-motion is enabled) -->
+      <div class="hero-slide active" data-index="0" data-tag="Sacred Heritage" data-title="Hindu Wedding — Sacred Vows &amp; Silk">
+        <img src="assets/media/hindu-wedding/hindu-wedding-0049-full.webp" alt="Hindu Wedding bride and groom smiling during ceremony" class="hero-slide-img" style="object-position: center 24%;" fetchpriority="high">
       </div>
-      <!-- Slide 2: Royal Lotus Stage Grandeur -->
-      <div class="hero-slide" data-index="1" data-tag="Royal Grandeur" data-title="The Grand Lotus Stage">
-        <img src="assets/media/brahmin-wedding/brahmin-wedding-0026-full.webp" alt="South Indian bride on royal lotus reception stage" class="hero-slide-img" loading="lazy">
+      <div class="hero-slide" data-index="1" data-tag="Royal Grandeur" data-title="Brahmin Wedding — Timeless Rituals">
+        <img src="assets/media/brahmin-wedding/brahmin-wedding-0188-full.webp" alt="Brahmin Wedding bride and groom smiling in jasmine garlands" class="hero-slide-img" style="object-position: center 24%;" loading="lazy">
       </div>
-      <!-- Slide 3: Palatial Architecture & Togetherness -->
-      <div class="hero-slide" data-index="2" data-tag="Palatial Grace" data-title="Palatial Grandeur &amp; Timeless Romance">
-        <img src="assets/media/pre-wedding/pre-wedding-0447-full.webp" alt="Couple walking hand in hand down wet palace stone stairs" class="hero-slide-img" loading="lazy">
+      <div class="hero-slide" data-index="2" data-tag="Cathedral Union" data-title="Christian Wedding — Grace &amp; Promise">
+        <img src="assets/media/christian-wedding/christian-wedding-0080-full.webp" alt="Christian Wedding bride and groom in front of white cathedral" class="hero-slide-img" style="object-position: center 22%;" loading="lazy">
       </div>
-      <!-- Slide 4: Church Wedding Flying Veil -->
-      <div class="hero-slide" data-index="3" data-tag="Cathedral Union" data-title="Cathedral Vows &amp; Flowing Silk">
-        <img src="assets/media/christian-wedding/christian-wedding-0152-full.webp" alt="Grand church wedding portrait with flying veil" class="hero-slide-img" loading="lazy">
+      <div class="hero-slide" data-index="3" data-tag="Unscripted Romance" data-title="Pre &amp; Post Wedding Stories">
+        <img src="assets/media/pre-wedding/pre-wedding-0385-full.webp" alt="Pre &amp; Post Wedding couple framed by flowers" class="hero-slide-img" style="object-position: center 40%;" loading="lazy">
       </div>
-      <!-- Slide 5: Spontaneous Candid Joy -->
-      <div class="hero-slide" data-index="4" data-tag="Candid Joy" data-title="Unscripted Garland Exchange">
-        <img src="assets/media/portraits/portraits-0089-full.webp" alt="Joyous bride and groom during Maalai Maatral garland exchange" class="hero-slide-img" loading="lazy">
+      <div class="hero-slide" data-index="4" data-tag="Evening Elegance" data-title="Portraits &amp; Reception Celebrations">
+        <img src="assets/media/portraits/portraits-0094-full.webp" alt="Evening reception couple portrait under fairy lights" class="hero-slide-img" style="object-position: center 18%;" loading="lazy">
       </div>
+
+      <!-- Owner-Configured Cinematic Hero Video Slideshow Layer (3000ms interval / 600ms crossfade, populated from js/hero-videos.json) -->
+      <div class="hero-video-layer" id="hero-video-layer" aria-hidden="true"></div>
 
       <!-- Deep Luxury Theatrical Overlay -->
       <div class="hero-overlay"></div>
@@ -298,17 +297,17 @@
         <!-- Visual Magazine Collage Column -->
         <div class="intro-media-col reveal-fade-up">
           <div class="intro-visual-collage">
-            <!-- Large Main Hero Frame: Elegant Couple Standing in Royal Grandeur -->
+            <!-- Large Main Hero Frame: Intimate Vertical Portrait of Bride & Groom -->
             <div class="collage-item collage-item-1">
-              <img src="assets/media/brahmin-wedding/brahmin-wedding-0026-full.webp" alt="South Indian bride and groom smiling on grand lotus mandapam" loading="lazy" style="object-position: center 20%;">
+              <img src="assets/media/brahmin-wedding/brahmin-wedding-0008-full.webp" alt="South Indian bride and groom embracing forehead to forehead in lotus garlands" loading="lazy" style="object-position: center 22%;">
             </div>
             <!-- Top Right Couple Stroll: Generous Headroom, Full Bodies & Faces Intact -->
             <div class="collage-item collage-item-2">
               <img src="assets/media/pre-wedding/pre-wedding-0447-full.webp" alt="Romantic couple walking together in palatial estate" loading="lazy" style="object-position: center 24%;">
             </div>
-            <!-- Bottom Right Joyous Garland Exchange: Radiant Smiles, Faces Centered -->
+            <!-- Bottom Right Joyous Couple Portrait: Warm Evening Glow -->
             <div class="collage-item collage-item-3">
-              <img src="assets/media/portraits/portraits-0089-full.webp" alt="Joyous bride and groom candid laughter during garland exchange" loading="lazy" style="object-position: center 16%;">
+              <img src="assets/media/portraits/portraits-0098-full.webp" alt="Bride and groom embracing under warm string lights" loading="lazy" style="object-position: center 22%;">
             </div>
           </div>
         </div>
@@ -378,75 +377,75 @@
       </div>
 
       <div class="stories-grid">
-        <!-- Story 1: Swathi & Bharath -->
+        <!-- Category Card 1: Hindu Wedding -->
         <article class="story-card reveal-fade-up" onclick="location.href='portfolio/hindu-wedding/index.html'">
           <div class="story-image-wrap">
-            <img src="assets/media/hindu-wedding/hindu-wedding-0177-full.webp" alt="Swathi &amp; Bharath in sacred gold Kanchipuram silk during Thaali Dharanam" class="story-image" loading="lazy" style="object-position: center 22%;">
+            <img src="assets/media/hindu-wedding/hindu-wedding-0080-full.webp" alt="Hindu Wedding bride and groom smiling during traditional ceremony" class="story-image" loading="lazy" style="object-position: center 22%;">
             <div class="story-gradient-overlay"></div>
           </div>
           <div class="story-content">
             <div class="story-tags">
-              <span class="story-tag">Muhurtham &bull; Chennai</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">4K Film + Stills</span>
+              <span class="story-tag">Sacred Rituals</span>
+              <span class="story-tag-separator">&bull;</span>
+              <span class="story-tag">Muhurtham &amp; Heritage</span>
             </div>
-            <h3 class="story-title">Swathi &amp; Bharath</h3>
-            <p class="story-snippet">Sacred Kanchipuram silks and unscripted tears of joy during the Thaali Dharanam.</p>
-            <span class="story-cta">View Photo Story &rarr;</span>
+            <h3 class="story-title">Hindu Wedding</h3>
+            <p class="story-snippet">Rich Kanjivaram silks, sacred Vedic vows, and radiant family joy across grand South Indian mandapams.</p>
+            <span class="story-cta">Explore Hindu Wedding &rarr;</span>
           </div>
         </article>
 
-        <!-- Story 2: Klinton & Dorathy -->
+        <!-- Category Card 2: Christian Wedding -->
         <article class="story-card reveal-fade-up reveal-delay-1" onclick="location.href='portfolio/christian-wedding/index.html'">
           <div class="story-image-wrap">
-            <img src="assets/media/christian-wedding/christian-wedding-0152-full.webp" alt="Klinton &amp; Dorathy Church Wedding Veil Arch" class="story-image" loading="lazy" style="object-position: center 20%;">
+            <img src="assets/media/christian-wedding/christian-wedding-0080-full.webp" alt="Christian Wedding bride and groom outside white cathedral" class="story-image" loading="lazy" style="object-position: center 22%;">
             <div class="story-gradient-overlay"></div>
           </div>
           <div class="story-content">
             <div class="story-tags">
-              <span class="story-tag">Cathedral Union &bull; Chennai</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">Full Feature</span>
+              <span class="story-tag">Cathedral Union</span>
+              <span class="story-tag-separator">&bull;</span>
+              <span class="story-tag">Church &amp; Reception</span>
             </div>
-            <h3 class="story-title">Klinton &amp; Dorathy</h3>
-            <p class="story-snippet">Sweeping cathedral lace, European architectural colonnades, and coastal breezes.</p>
-            <span class="story-cta">View Photo Story &rarr;</span>
+            <h3 class="story-title">Christian Wedding</h3>
+            <p class="story-snippet">Sweeping cathedral lace, sunlit architectural colonnades, and heartfelt vows exchanged in reverence.</p>
+            <span class="story-cta">Explore Christian Wedding &rarr;</span>
           </div>
         </article>
 
-        <!-- Story 3: Ananya & Siddharth -->
+        <!-- Category Card 3: Reception -->
         <article class="story-card reveal-fade-up reveal-delay-2" onclick="location.href='portfolio/reception/index.html'">
           <div class="story-image-wrap">
-            <img src="assets/media/reception/reception-0026-full.webp" alt="Ananya &amp; Siddharth Grand Reception Stage" class="story-image" loading="lazy" style="object-position: center 22%;">
+            <img src="assets/media/reception/reception-0014-full.webp" alt="Wedding reception bride and groom seated on illuminated stage" class="story-image" loading="lazy" style="object-position: center 26%;">
             <div class="story-gradient-overlay"></div>
           </div>
           <div class="story-content">
             <div class="story-tags">
-              <span class="story-tag">Night Reception &bull; Mahabalipuram</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">Twilight Shoot</span>
+              <span class="story-tag">Evening Celebration</span>
+              <span class="story-tag-separator">&bull;</span>
+              <span class="story-tag">Stage &amp; Glamour</span>
             </div>
-            <h3 class="story-title">Ananya &amp; Siddharth</h3>
-            <p class="story-snippet">Intimate romance illuminated under an open night sky and glowing lantern pathway.</p>
-            <span class="story-cta">View Photo Story &rarr;</span>
+            <h3 class="story-title">Reception</h3>
+            <p class="story-snippet">Luminous stage portraits, refined evening elegance, and warm celebrations with family and friends.</p>
+            <span class="story-cta">Explore Reception &rarr;</span>
           </div>
         </article>
 
-        <!-- Story 4: Priya & Ashwin -->
+        <!-- Category Card 4: Portraits & Couple Stories -->
         <article class="story-card reveal-fade-up reveal-delay-3" onclick="location.href='portfolio/portraits/index.html'">
           <div class="story-image-wrap">
-            <img src="assets/media/portraits/portraits-0089-full.webp" alt="Priya &amp; Ashwin Maalai Maatral Garland Exchange" class="story-image" loading="lazy" style="object-position: center 16%;">
+            <img src="assets/media/portraits/portraits-0094-full.webp" alt="Bride and groom evening couple portrait under string lights" class="story-image" loading="lazy" style="object-position: center 18%;">
             <div class="story-gradient-overlay"></div>
           </div>
           <div class="story-content">
             <div class="story-tags">
-              <span class="story-tag">Candid Ritual &bull; Coimbatore</span>
-              <span class="story-tag-separator">•</span>
-              <span class="story-tag">High Spirits</span>
+              <span class="story-tag">Fine Art Portraiture</span>
+              <span class="story-tag-separator">&bull;</span>
+              <span class="story-tag">Couples &amp; Reception</span>
             </div>
-            <h3 class="story-title">Priya &amp; Ashwin</h3>
-            <p class="story-snippet">High spirits and joyful rivalry during the Maalai Maatral garland exchange.</p>
-            <span class="story-cta">View Photo Story &rarr;</span>
+            <h3 class="story-title">Portraits &amp; Reception</h3>
+            <p class="story-snippet">Intimate couple portraits crafted in golden light and atmospheric evening settings built to endure.</p>
+            <span class="story-cta">Explore Portraits &amp; Reception &rarr;</span>
           </div>
         </article>
       </div>
@@ -619,7 +618,7 @@
       <div class="cine-stills-grid">
         <!-- Cine Still 1: Swathi & Bharath -->
         <a href="https://www.youtube.com/watch?v=Z9fl_qa_kJE" target="_blank" rel="noopener noreferrer" class="cine-still-card reveal-fade-up" aria-label="Watch Swathi and Bharath Teaser on YouTube">
-          <img src="assets/media/youtube/swathi_bharath.jpg" alt="Swathi &amp; Bharath Wedding Teaser Thumbnail" class="cine-still-img" loading="lazy">
+          <img src="assets/media/youtube/swathi_bharath.jpg" alt="Swathi &amp; Bharath Wedding Teaser Thumbnail" class="cine-still-img cine-thumb-zoom" loading="lazy">
           <div class="cine-still-gradient"></div>
           <div class="cine-still-body">
             <div class="cine-still-header">
@@ -635,7 +634,7 @@
 
         <!-- Cine Still 2: Klinton & Dorathy -->
         <a href="https://www.youtube.com/watch?v=0nMwUJSKt60" target="_blank" rel="noopener noreferrer" class="cine-still-card reveal-fade-up reveal-delay-1" aria-label="Watch Klinton and Dorathy Teaser on YouTube">
-          <img src="assets/media/youtube/klinton_dorathy.jpg" alt="Klinton &amp; Dorathy Church Wedding Teaser Thumbnail" class="cine-still-img" loading="lazy">
+          <img src="assets/media/youtube/klinton_dorathy.jpg" alt="Klinton &amp; Dorathy Church Wedding Teaser Thumbnail" class="cine-still-img cine-thumb-zoom" loading="lazy">
           <div class="cine-still-gradient"></div>
           <div class="cine-still-body">
             <div class="cine-still-header">
@@ -667,7 +666,7 @@
 
         <!-- Cine Still 4: Preethi & Noel -->
         <a href="https://www.youtube.com/watch?v=Kn3AKR-kFLo" target="_blank" rel="noopener noreferrer" class="cine-still-card reveal-fade-up reveal-delay-3" aria-label="Watch Preethi and Noel Reception Film on YouTube">
-          <img src="assets/media/youtube/preethi_noel.jpg" alt="Preethi &amp; Noel Reception Highlights Thumbnail" class="cine-still-img" loading="lazy">
+          <img src="assets/media/youtube/preethi_noel.jpg" alt="Preethi &amp; Noel Reception Highlights Thumbnail" class="cine-still-img cine-thumb-zoom" loading="lazy">
           <div class="cine-still-gradient"></div>
           <div class="cine-still-body">
             <div class="cine-still-header">
@@ -699,7 +698,7 @@
       <div class="visual-approach-grid">
         <!-- Approach 1 -->
         <div class="visual-approach-card reveal-fade-up">
-          <img src="assets/media/baby-shower/baby-shower-0059-thumb.webp" alt="Unscripted Candid Emotion Bride Smile" class="visual-approach-img" loading="lazy">
+          <img src="assets/media/hindu-wedding/hindu-wedding-0177-full.webp" alt="Unscripted wedding joy with bride surrounded by loved ones" class="visual-approach-img" style="object-position: center 26%;" loading="lazy">
           <div class="visual-approach-overlay">
             <div class="visual-approach-number">01</div>
             <h3 class="visual-approach-title">Unscripted Emotion</h3>
@@ -709,7 +708,7 @@
 
         <!-- Approach 2 -->
         <div class="visual-approach-card reveal-fade-up reveal-delay-1">
-          <img src="assets/media/baby-shower/baby-shower-0005-thumb.webp" alt="Cultural Reverence Sacred Temple Jewelry" class="visual-approach-img" loading="lazy">
+          <img src="assets/media/hindu-wedding/hindu-wedding-0124-full.webp" alt="Sacred Hindu wedding mandapam ceremony with couple" class="visual-approach-img" style="object-position: center 35%;" loading="lazy">
           <div class="visual-approach-overlay">
             <div class="visual-approach-number">02</div>
             <h3 class="visual-approach-title">Cultural Reverence</h3>
@@ -719,7 +718,7 @@
 
         <!-- Approach 3 -->
         <div class="visual-approach-card reveal-fade-up reveal-delay-2">
-          <img src="assets/media/pre-wedding/pre-wedding-0001-thumb.webp" alt="Sculpted Natural Light Golden Hour" class="visual-approach-img" loading="lazy">
+          <img src="assets/media/christian-wedding/christian-wedding-0186-full.webp" alt="Bride and groom close portrait in natural daylight" class="visual-approach-img" style="object-position: center 22%;" loading="lazy">
           <div class="visual-approach-overlay">
             <div class="visual-approach-number">03</div>
             <h3 class="visual-approach-title">Artistry &amp; Light</h3>
@@ -729,7 +728,7 @@
 
         <!-- Approach 4 -->
         <div class="visual-approach-card reveal-fade-up reveal-delay-3">
-          <img src="assets/media/portraits/portraits-0076-thumb.webp" alt="Heirloom Craftsmanship Wedding Rings Silhouette" class="visual-approach-img" loading="lazy">
+          <img src="assets/media/reception/reception-0029-full.webp" alt="Couple seated together at grand golden evening reception" class="visual-approach-img" style="object-position: center 32%;" loading="lazy">
           <div class="visual-approach-overlay">
             <div class="visual-approach-number">04</div>
             <h3 class="visual-approach-title">Heirloom Quality</h3>
@@ -1097,7 +1096,7 @@
       <div class="footer-top-grid">
         <!-- Col 1: Brand Info -->
         <div class="footer-brand-col">
-          <img src="assets/logos/logo.jpg" alt="Miracle Weddings Logo" style="height: 56px; width: 56px; border-radius: 10px; object-fit: cover; margin-bottom: 1.25rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+          <img src="assets/logos/miracle-weddings-logo.svg" alt="Miracle Weddings Logo" class="footer-logo-img">
           <p>
             Luxury wedding photography &amp; cinematic films dedicated to capturing authentic emotions, sacred South Indian rituals, and timeless heirloom moments.
           </p>
@@ -1188,6 +1187,7 @@
   </a>
 
   <!-- SCRIPTS -->
+  <script src="js/hero-videos.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/main.js"></script>
   <script src="js/contact.js"></script>

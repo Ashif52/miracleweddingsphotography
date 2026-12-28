@@ -22,10 +22,116 @@
     const isCategoryPage = Boolean(categoryAttr && categoryAttr !== 'all');
 
     if (isCategoryPage) {
+      loadHeroConfig('../../js/hero-config.json').then(heroConfig => {
+        initPortfolioHero(categoryAttr, heroConfig);
+      });
       loadProductionOrder('../../js/collection-order.json').then(orderMap => {
         initCategoryPage(categoryAttr, M, orderMap);
       });
     }
+  }
+
+  // Load centralized portfolio hero config on HTTP/GitHub Pages; fall back to
+  // window.PORTFOLIO_HERO_CONFIG (js/hero-config.js) on file:/// or network error.
+  function loadHeroConfig(jsonUrl) {
+    const fallbackCfg = window.PORTFOLIO_HERO_CONFIG || null;
+    if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
+      return Promise.resolve(fallbackCfg);
+    }
+    return window.fetch(jsonUrl, { cache: 'no-cache' })
+      .then(res => (res.ok ? res.json() : fallbackCfg))
+      .then(data => (data && data.heroes ? data : fallbackCfg))
+      .catch(() => fallbackCfg);
+  }
+
+  // Phase 3: Static Hero (Mode A) or Dynamic 3s Crossfade Hero Slideshow (Mode B)
+  function initPortfolioHero(categoryKey, heroConfig) {
+    if (!heroConfig || !heroConfig.heroes) return;
+    const key = String(categoryKey).split(',').map(s => s.trim()).filter(Boolean).join(',');
+    const cfg = heroConfig.heroes[key];
+    if (!cfg || !Array.isArray(cfg.images) || !cfg.images.length) return;
+
+    const mediaWrap = document.querySelector('.category-cover-media');
+    if (!mediaWrap) return;
+
+    const prefix = '../../';
+    const validImages = cfg.images.filter(img => img && img.src);
+    if (!validImages.length) return;
+
+    const scrim = mediaWrap.querySelector('.category-cover-scrim');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDynamic = cfg.mode === 'dynamic' && validImages.length > 1 && !prefersReducedMotion;
+
+    if (!isDynamic) {
+      // Mode A — Static Hero (single selected image)
+      const first = validImages[0];
+      const existingImg = mediaWrap.querySelector('.category-cover-img');
+      if (existingImg) {
+        existingImg.src = prefix + first.src;
+        if (first.alt) existingImg.alt = first.alt;
+        existingImg.style.objectPosition = first.objectPosition || 'center 28%';
+      }
+      return;
+    }
+
+    // Mode B — Dynamic Hero Slideshow (3000ms interval, 600ms crossfade, next-image preload)
+    const intervalMs = Math.max(1500, Number(cfg.intervalMs) || Number(heroConfig.intervalMs) || 3000);
+    mediaWrap.querySelectorAll('.category-cover-img, .category-cover-slide').forEach(el => el.remove());
+
+    const slides = validImages.map((entry, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'category-cover-slide' + (idx === 0 ? ' is-active' : '');
+      slide.dataset.index = String(idx);
+
+      const img = document.createElement('img');
+      img.className = 'category-cover-img';
+      img.src = prefix + entry.src;
+      img.alt = entry.alt || 'Miracle Weddings Photography';
+      img.style.objectPosition = entry.objectPosition || 'center 28%';
+      img.loading = idx <= 1 ? 'eager' : 'lazy';
+      if (idx === 0) img.setAttribute('fetchpriority', 'high');
+      slide.appendChild(img);
+
+      if (scrim) {
+        mediaWrap.insertBefore(slide, scrim);
+      } else {
+        mediaWrap.appendChild(slide);
+      }
+      return slide;
+    });
+
+    let currentIdx = 0;
+    const preloadAt = (idx) => {
+      const target = validImages[(idx + validImages.length) % validImages.length];
+      if (!target) return;
+      const pre = new Image();
+      pre.src = prefix + target.src;
+    };
+    preloadAt(1);
+
+    const showSlide = (nextIdx) => {
+      currentIdx = (nextIdx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === currentIdx));
+      preloadAt(currentIdx + 1);
+    };
+
+    let timer = setInterval(() => showSlide(currentIdx + 1), intervalMs);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearInterval(timer);
+        timer = null;
+      } else if (!timer) {
+        timer = setInterval(() => showSlide(currentIdx + 1), intervalMs);
+      }
+    });
+
+    window.MiraclePortfolioHero = {
+      mode: 'dynamic',
+      count: () => slides.length,
+      current: () => currentIdx,
+      intervalMs,
+      goTo: showSlide,
+    };
   }
 
   // Load centralized static JSON config on HTTP/GitHub Pages; fall back to

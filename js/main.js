@@ -12,6 +12,7 @@
 class MiracleApp {
   constructor() {
     this.initHeroSlideshow();
+    this.initHeroVideoCarousel();
     this.initHeaderScroll();
     this.initPortfolioMegaMenu();
     this.initMobileNav();
@@ -38,7 +39,8 @@ class MiracleApp {
 
     let currentIndex = 0;
     let autoplayTimer = null;
-    const duration = 3200; // Faster cinematic slideshow cadence
+    const duration = 3000; // Exact 3-second cinematic slideshow cadence
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const showSlide = (index) => {
       currentIndex = (index + slides.length) % slides.length;
@@ -84,6 +86,7 @@ class MiracleApp {
     const startAutoplay = () => {
       stopAutoplay();
       showSlide(currentIndex);
+      if (prefersReducedMotion) return;
       autoplayTimer = setInterval(nextSlide, duration);
     };
 
@@ -160,6 +163,142 @@ class MiracleApp {
 
     // Start slideshow
     startAutoplay();
+  }
+
+  // --- 0.5. HOMEPAGE HERO VIDEO CAROUSEL (3000ms interval / 600ms crossfade) ---
+  initHeroVideoCarousel() {
+    const videoLayer = document.getElementById('hero-video-layer');
+    if (!videoLayer) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return; // Respect reduced-motion: static fallback poster image remains visible
+
+    const loadConfig = () => {
+      const fallback = window.HERO_VIDEOS || null;
+      if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
+        return Promise.resolve(fallback);
+      }
+      return window.fetch('js/hero-videos.json', { cache: 'no-cache' })
+        .then(res => (res.ok ? res.json() : fallback))
+        .catch(() => fallback);
+    };
+
+    loadConfig().then(cfg => {
+      if (!cfg || !Array.isArray(cfg.videos) || !cfg.videos.length) return;
+
+      const intervalMs = Math.max(1500, Number(cfg.intervalMs) || 3000);
+      const validVideos = cfg.videos.filter(v => v && v.src);
+      if (!validVideos.length) return;
+
+      videoLayer.innerHTML = '';
+      const slides = [];
+      let currentIdx = 0;
+      let timer = null;
+
+      validVideos.forEach((entry, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'hero-video-slide' + (idx === 0 ? ' is-active' : '');
+        wrap.dataset.index = String(idx);
+
+        const video = document.createElement('video');
+        video.className = 'hero-video-el';
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.loop = true;
+        video.autoplay = idx === 0;
+        // Preload active video and the next video intelligently; keep others deferred
+        video.preload = (idx === 0 || (validVideos.length > 1 && idx === 1)) ? 'auto' : 'none';
+        if (entry.poster) video.poster = entry.poster;
+        video.setAttribute('aria-hidden', 'true');
+
+        const source = document.createElement('source');
+        source.src = entry.src;
+        source.type = entry.type || 'video/mp4';
+        video.appendChild(source);
+
+        // Graceful fallback: hide failing video so poster image beneath remains crisp
+        video.addEventListener('error', () => {
+          wrap.classList.remove('is-active');
+          wrap.style.display = 'none';
+        });
+        source.addEventListener('error', () => {
+          wrap.classList.remove('is-active');
+          wrap.style.display = 'none';
+        });
+
+        wrap.appendChild(video);
+        videoLayer.appendChild(wrap);
+        slides.push({ wrap, video });
+      });
+
+      const playSafe = (video) => {
+        if (!video || typeof video.play !== 'function') return;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => { /* Autoplay blocked on low-power mode — poster stays visible */ });
+        }
+      };
+
+      const activateSlide = (nextIdx) => {
+        const total = slides.length;
+        if (!total) return;
+        currentIdx = (nextIdx + total) % total;
+        const preloadIdx = (currentIdx + 1) % total;
+
+        slides.forEach((s, i) => {
+          if (i === currentIdx) {
+            s.video.preload = 'auto';
+            s.wrap.classList.add('is-active');
+            playSafe(s.video);
+          } else {
+            s.wrap.classList.remove('is-active');
+            // Pause inactive videos after fade-out to reduce resource usage
+            setTimeout(() => {
+              if (!s.wrap.classList.contains('is-active')) {
+                try { s.video.pause(); } catch (_) {}
+              }
+            }, 650);
+            if (i === preloadIdx && total > 1) {
+              s.video.preload = 'auto';
+              if (s.video.readyState === 0) {
+                try { s.video.load(); } catch (_) {}
+              }
+            }
+          }
+        });
+      };
+
+      activateSlide(0);
+
+      // Pause/resume when tab visibility changes
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          slides.forEach(s => { try { s.video.pause(); } catch (_) {} });
+          if (timer) { clearInterval(timer); timer = null; }
+        } else {
+          playSafe(slides[currentIdx].video);
+          if (slides.length > 1 && !timer) {
+            timer = setInterval(() => activateSlide(currentIdx + 1), intervalMs);
+          }
+        }
+      });
+
+      // Expose clean control hook for automated QA & future controls
+      window.MiracleHeroCarousel = {
+        count: () => slides.length,
+        current: () => currentIdx,
+        intervalMs,
+        goTo: activateSlide,
+      };
+
+      if (slides.length > 1) {
+        timer = setInterval(() => activateSlide(currentIdx + 1), intervalMs);
+      }
+    });
   }
 
   // --- 1. HEADER SCROLL INTERACTION ---
